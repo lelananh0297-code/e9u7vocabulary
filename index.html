@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Từ Vựng Tiếng Anh - Natural Wonders & Landscapes</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .word-badge {
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .word-badge:hover:not(.used) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .word-badge.used {
+            opacity: 0.45;
+            text-decoration: line-through;
+        }
+        .blank-input {
+            transition: all 0.2s ease;
+        }
+        .blank-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+        .mcq-option {
+            transition: all 0.18s ease;
+        }
+        .mcq-option:hover:not(:disabled) {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+        /* Thanh cuộn mượt mà */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Thanh theo dõi tiến độ & điểm số cố định trên cùng -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                    🌿
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">
+                        Vocabulary Practice: Natural Wonders
+                    </h1>
+                    <p class="text-xs text-slate-500">Làm trực tiếp • Chấm điểm tự động từng phần & từng câu</p>
+                </div>
+            </div>
+
+            <!-- Bộ đếm điểm tổng -->
+            <div class="flex items-center gap-4 bg-slate-100 px-4 py-2 rounded-xl border border-slate-200">
+                <div class="text-center">
+                    <span class="text-xs font-medium text-slate-500 block">Tổng điểm</span>
+                    <span id="total-score" class="text-base sm:text-lg font-bold text-emerald-600">0 / 68</span>
+                </div>
+                <div class="h-7 w-px bg-slate-300"></div>
+                <div class="flex gap-1.5 flex-wrap justify-center">
+                    <a href="#part-1" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">I</a>
+                    <a href="#part-2" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">II</a>
+                    <a href="#part-3" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">III</a>
+                    <a href="#part-4" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">IV</a>
+                    <a href="#part-5" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">V</a>
+                    <a href="#part-6" class="px-2 py-1 text-xs font-semibold rounded-lg bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 transition">VI</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-10">
+
+        <!-- Hướng dẫn nhanh -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-start gap-3 text-sm text-blue-900">
+            <span class="text-xl">💡</span>
+            <div>
+                <p class="font-semibold mb-1">Hướng dẫn làm bài:</p>
+                <ul class="list-disc list-inside space-y-0.5 text-blue-800">
+                    <li><strong>Bài I, II, IV, VI:</strong> Bạn có thể gõ từ trực tiếp vào ô trống hoặc <strong>nhấn vào ô trống rồi bấm chọn từ</strong> trong khung gợi ý phía trên. Nhấn <em>"Kiểm tra đáp án"</em> ở cuối mỗi bài để xem điểm.</li>
+                    <li><strong>Bài III:</strong> Chọn chữ cái (a–j) tương ứng với định nghĩa của mỗi từ.</li>
+                    <li><strong>Bài V (Trắc nghiệm):</strong> Chọn đáp án A, B, C hoặc D — hệ thống sẽ <strong>kiểm tra và giải thích ngay sau mỗi câu</strong>!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==================== PART I ==================== -->
+        <section id="part-1" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-1">PART I</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Complete the sentences with the words given below.</h2>
+                </div>
+                <span id="score-part-1" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-center">
+                    Điểm: -- / 10
+                </span>
+            </div>
+
+            <!-- Word Bank Part I -->
+            <div id="wordbank-1" class="my-5 p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-2 justify-center">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Danh sách câu hỏi Part I -->
+            <div id="questions-1" class="space-y-4 text-slate-700 leading-relaxed">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nút điều khiển Part I -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="feedback-part-1" class="text-sm font-medium"></div>
+                <div class="flex gap-2.5 ml-auto">
+                    <button onclick="resetFillSection(1)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Làm lại
+                    </button>
+                    <button onclick="checkFillSection(1)" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART II ==================== -->
+        <section id="part-2" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-1">PART II</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Complete the sentences with the words given below.</h2>
+                </div>
+                <span id="score-part-2" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-center">
+                    Điểm: -- / 10
+                </span>
+            </div>
+
+            <!-- Word Bank Part II -->
+            <div id="wordbank-2" class="my-5 p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-2 justify-center">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Danh sách câu hỏi Part II -->
+            <div id="questions-2" class="space-y-4 text-slate-700 leading-relaxed">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nút điều khiển Part II -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="feedback-part-2" class="text-sm font-medium"></div>
+                <div class="flex gap-2.5 ml-auto">
+                    <button onclick="resetFillSection(2)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Làm lại
+                    </button>
+                    <button onclick="checkFillSection(2)" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART III ==================== -->
+        <section id="part-3" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 mb-1">PART III</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Match the word with its definition.</h2>
+                </div>
+                <span id="score-part-3" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-center">
+                    Điểm: -- / 10
+                </span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Cột từ vựng + dropdown chọn a-j -->
+                <div id="matching-words" class="lg:col-span-5 space-y-2.5">
+                    <!-- Render bằng JS -->
+                </div>
+
+                <!-- Cột định nghĩa a-j -->
+                <div class="lg:col-span-7 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Definitions (Định nghĩa)</h3>
+                    <div id="matching-definitions" class="space-y-2.5 text-sm text-slate-700">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút điều khiển Part III -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="feedback-part-3" class="text-sm font-medium"></div>
+                <div class="flex gap-2.5 ml-auto">
+                    <button onclick="resetMatchingSection()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Làm lại
+                    </button>
+                    <button onclick="checkMatchingSection()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART IV ==================== -->
+        <section id="part-4" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-1">PART IV</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Complete the sentences with the words in part III.</h2>
+                </div>
+                <span id="score-part-4" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-center">
+                    Điểm: -- / 10
+                </span>
+            </div>
+
+            <!-- Word Bank Part IV -->
+            <div id="wordbank-4" class="my-5 p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-2 justify-center">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Danh sách câu hỏi Part IV -->
+            <div id="questions-4" class="space-y-4 text-slate-700 leading-relaxed">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nút điều khiển Part IV -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="feedback-part-4" class="text-sm font-medium"></div>
+                <div class="flex gap-2.5 ml-auto">
+                    <button onclick="resetFillSection(4)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Làm lại
+                    </button>
+                    <button onclick="checkFillSection(4)" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PART V (CHẤM NGAY SAU MỖI CÂU) ==================== -->
+        <section id="part-5" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">PART V</span>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">⚡ Kiểm tra ngay sau mỗi câu</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Choose the best answer a, b, c or d to complete the sentence.</h2>
+                </div>
+                <span id="score-part-5" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-center">
+                    Đúng: 0 / 23
+                </span>
+            </div>
+
+            <!-- Danh sách 23 câu trắc nghiệm -->
+            <div id="mcq-container" class="mt-5 space-y-5">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nút làm lại Part V -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-slate-500">Chọn trực tiếp phương án A, B, C hoặc D ở từng câu để nhận kết quả ngay lập tức.</p>
+                <button onclick="resetMCQSection()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition ml-auto">
+                    Làm lại toàn bộ Phần V
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== PART VI ==================== -->
+        <section id="part-6" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 mb-1">PART VI</span>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Fill in each blank in the passage with the correct word given below.</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">There are some extra words that you do not need. (Có một số từ dư không cần dùng)</p>
+                </div>
+                <span id="score-part-6" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-center">
+                    Điểm: -- / 5
+                </span>
+            </div>
+
+            <!-- Word Bank Part VI -->
+            <div id="wordbank-6" class="my-5 p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap gap-2 justify-center">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Đoạn văn điền từ Part VI -->
+            <div id="passage-6" class="p-5 sm:p-6 bg-teal-50/40 rounded-2xl border border-teal-100 text-slate-800 leading-loose text-base">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Nút điều khiển Part VI -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="feedback-part-6" class="text-sm font-medium"></div>
+                <div class="flex gap-2.5 ml-auto">
+                    <button onclick="resetFillSection(6)" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Làm lại
+                    </button>
+                    <button onclick="checkFillSection(6)" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-teal-600 text-white hover:bg-teal-700 shadow-sm transition">
+                        Kiểm tra đáp án
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 mt-12 text-center text-xs text-slate-400">
+        <p>Interactive English Vocabulary Worksheet • Thiết kế hỗ trợ học sinh tự luyện tập trực tuyến</p>
+    </footer>
+
+    <script>
+        // ==================== DỮ LIỆU ĐỀ BÀI & ĐÁP ÁN ====================
+
+        const fillSectionsData = {
+            1: {
+                words: ["rainforest", "access", "annual", "destination", "biodiversity", "charming", "sustainable", "landscape", "urgent", "paradise"],
+                items: [
+                    { before: "1. We must improve the built environment through ", answer: "sustainable", after: " design and greener buildings." },
+                    { before: "2. The average ", answer: "annual", after: " rainfall in this region is 750 mm." },
+                    { before: "3. I’m afraid this can’t wait - it really is ", answer: "urgent", after: "." },
+                    { before: "4. The village is ", answer: "charming", after: " and the surrounding scenery is superb." },
+                    { before: "5. The Amazon river basin contains the world’s largest tropical ", answer: "rainforest", after: "." },
+                    { before: "6. His idea of ", answer: "paradise", after: " is to spend the day lying on the beach." },
+                    { before: "7. They emphasise the need to conserve the rural ", answer: "landscape", after: "." },
+                    { before: "8. The only ", answer: "access", after: " to the village is by boat." },
+                    { before: "9. The mining project threatens one of the world’s richest areas of ", answer: "biodiversity", after: "." },
+                    { before: "10. It is the good weather that makes Spain such a popular tourist ", answer: "destination", after: "." }
+                ]
+            },
+            2: {
+                words: ["area", "hiking", "mountain range", "volcano", "peak", "desert", "eruptions", "sand dunes", "majestic", "cliff"],
+                items: [
+                    { before: "1. With 43 volcanoes in Indonesia, there have been a total of 184 significant ", answer: "eruptions", after: " over the past 1,700 years." },
+                    { before: "2. The iconic image of Mount Fuji is often described with a snow-capped ", answer: "peak", after: "." },
+                    { before: "3. The Gobi is the largest ", answer: "desert", after: " in Asia and the fifth largest in the world." },
+                    { before: "4. We flew over the ", answer: "majestic", after: " Grand Canyon." },
+                    { before: "5. Britain occupies a total ", answer: "area", after: " of 88,789 square miles." },
+                    { before: "6. Lava from the ", answer: "volcano", after: " was flowing down the hillside." },
+                    { before: "7. People always imagine Gobi as a lifeless sandy desert. In reality, only 5% of the total area are ", answer: "sand dunes", after: "." },
+                    { before: "8. A(n) ", answer: "mountain range", after: " divides the country into western and eastern sides." },
+                    { before: "9. Keep away from the edge of the ", answer: "cliff", after: " - you might fall." },
+                    { before: "10. If the weather is fine, we will go ", answer: "hiking", after: " this weekend." }
+                ]
+            },
+            4: {
+                words: ["sustainable", "paradise", "ecosystem", "diversity", "annual", "urgent", "majestic", "possess", "peak", "permit"],
+                items: [
+                    { before: "1. Tourists can ride the camel and enjoy the ", answer: "majestic", after: " view of the Sahara Desert." },
+                    { before: "2. Mount K2 is best known as the most dangerous mountain ", answer: "peak", after: " in the world." },
+                    { before: "3. The snowfall in winter and the lush greenery in summer make Kashmir a(n) ", answer: "paradise", after: " for nature lovers and photographers." },
+                    { before: "4. The national park have rules to ", answer: "permit", after: " visitors to camp in designated campsites." },
+                    { before: "5. The project aims to promote the management, conservation and ", answer: "sustainable", after: " development of all types of forests." },
+                    { before: "6. The Great Barrier Reef is a vital ", answer: "ecosystem", after: ", providing food and shelter for countless species." },
+                    { before: "7. The park trails are closed to protect the falcons during their ", answer: "annual", after: " nesting period." },
+                    { before: "8. Maintaining a wide ", answer: "diversity", after: " of species in each ecosystem is very necessary." },
+                    { before: "9. The coastal countries of Southeast Asia ", answer: "possess", after: " beautiful beaches with dreamy islands." },
+                    { before: "10. UNESCO has a list of endangered World Heritage sites that require ", answer: "urgent", after: " conservation efforts." }
+                ]
+            },
+            6: {
+                words: ["landscape", "destination", "tour", "location", "wonders", "diverse", "located", "travel"],
+                items: [
+                    { num: "16", answer: "wonders" },
+                    { num: "17", answer: "located" },
+                    { num: "18", answer: "tour" },
+                    { num: "19", answer: "diverse" },
+                    { num: "20", answer: "destination" }
+                ]
+            }
+        };
+
+        const matchingData = {
+            words: [
+                { id: 1, word: "sustainable", answer: "f" },
+                { id: 2, word: "paradise", answer: "h" },
+                { id: 3, word: "ecosystem", answer: "j" },
+                { id: 4, word: "diversity", answer: "i" },
+                { id: 5, word: "annual", answer: "a" },
+                { id: 6, word: "urgent", answer: "b" },
+                { id: 7, word: "majestic", answer: "d" },
+                { id: 8, word: "possess", answer: "c" },
+                { id: 9, word: "peak", answer: "e" },
+                { id: 10, word: "permit", answer: "g" }
+            ],
+            definitions: [
+                { key: "a", text: "happening or done once every year" },
+                { key: "b", text: "very important and needing attention immediately" },
+                { key: "c", text: "to have or own something" },
+                { key: "d", text: "impressive because of size or beauty" },
+                { key: "e", text: "the pointed top of a mountain" },
+                { key: "f", text: "able to continue over a period of time" },
+                { key: "g", text: "to allow something; to make something possible" },
+                { key: "h", text: "a place that is extremely beautiful and that seems perfect" },
+                { key: "i", text: "a range of many people or things that are very different from each other" },
+                { key: "j", text: "all the living things in an area and the way they affect each other and the environment" }
+            ]
+        };
+
+        const mcqData = [
+            {
+                q: "1. Mr. Connor is attending a seminar on world natural heritages and sustainable ______________.",
+                options: ["a. discovery", "b. diversity", "c. development", "d. exploration"],
+                correct: 2,
+                hint: "Cụm từ cố định: 'sustainable development' (phát triển bền vững)."
+            },
+            {
+                q: "2. South America has glaciers, waterfalls, and diverse ______________ from desert to jungle.",
+                options: ["a. paradises", "b. ecosystems", "c. monuments", "d. landscapes"],
+                correct: 3,
+                hint: "'landscapes' (cảnh quan/địa hình): từ sa mạc đến rừng rậm."
+            },
+            {
+                q: "3. If you’re a nature lover, ______________ exploring the caves in Quang Binh Province.",
+                options: ["a. support", "b. consider", "c. hesitate", "d. mention"],
+                correct: 1,
+                hint: "Cấu trúc 'consider + V-ing': cân nhắc làm gì."
+            },
+            {
+                q: "4. The best sightings of the northern lights often ______________ between 11pm and midnight.",
+                options: ["a. locate", "b. occur", "c. measure", "d. host"],
+                correct: 1,
+                hint: "'occur' (xảy ra, diễn ra) thường dùng với hiện tượng tự nhiên."
+            },
+            {
+                q: "5. One interesting ______________ of the Great Barrier Reef is that it’s bigger than the UK, Switzerland and Holland combined.",
+                options: ["a. feature", "b. risk", "c. access", "d. threat"],
+                correct: 0,
+                hint: "'feature' (đặc điểm nổi bật)."
+            },
+            {
+                q: "6. The locals strongly ______________ the project to protect the ecosystems in the Amazon Rainforest.",
+                options: ["a. destroyed", "b. forbade", "c. found", "d. supported"],
+                correct: 3,
+                hint: "'supported' (ủng hộ dự án bảo vệ hệ sinh thái)."
+            },
+            {
+                q: "7. Tourists couldn’t ______________ admiring the magnificent view of the Victoria Falls.",
+                options: ["a. think", "b. encourage", "c. help", "d. permit"],
+                correct: 2,
+                hint: "Cấu trúc 'couldn't help + V-ing': không thể ngừng/nhịn được việc gì."
+            },
+            {
+                q: "8. The waters surrounding Komodo island contain rich marine ______________.",
+                options: ["a. biodiversity", "b. destination", "c. wonder", "d. landscape"],
+                correct: 0,
+                hint: "'marine biodiversity' (đa dạng sinh học biển)."
+            },
+            {
+                q: "9. Grand Canyon South Rim offers easy ______________ to the most beautiful viewpoints of the area.",
+                options: ["a. permission", "b. access", "c. location", "d. possession"],
+                correct: 1,
+                hint: "Cụm từ 'access to + địa điểm': lối vào / sự tiếp cận dễ dàng tới đâu."
+            },
+            {
+                q: "10. The trip to explore Son Doong Cave is very ______________. It needs a lot of equipment and thorough preparation.",
+                options: ["a. urgent", "b. charming", "c. risky", "d. threatened"],
+                correct: 2,
+                hint: "'risky' (mạo hiểm, nhiều rủi ro) nên cần trang thiết bị và chuẩn bị kỹ."
+            },
+            {
+                q: "11. The Amazon is home to a variety of ______________ such as the Brazil Nut Tree, the Giant Water Lily, or the Kapok Tree.",
+                options: ["a. flora", "b. ecosystem", "c. fauna", "d. biodiversity"],
+                correct: 0,
+                hint: "'flora' (hệ thực vật) — ví dụ liệt kê toàn các loài cây."
+            },
+            {
+                q: "12. A ______________ is characterized by high rainfall, high humidity and a rich diversity of plant and animal life.",
+                options: ["a. desert", "b. canyon", "c. freshwater", "d. rainforest"],
+                correct: 3,
+                hint: "'rainforest' (rừng mưa nhiệt đới): lượng mưa cao, độ ẩm cao."
+            },
+            {
+                q: "13. Kiwi birds and Hector’s dolphins are some of the most signature ______________ of New Zealand.",
+                options: ["a. destination", "b. fauna", "c. flora", "d. plant"],
+                correct: 1,
+                hint: "'fauna' (hệ động vật) — chim Kiwi và cá heo Hector."
+            },
+            {
+                q: "14. He is not just interested, he is _______________ about it.",
+                options: ["A. angry", "B. crazy", "C. hasty", "D. lazy"],
+                correct: 1,
+                hint: "Cụm từ 'be crazy about something': cực kỳ say mê, phát cuồng vì điều gì."
+            },
+            {
+                q: "15. They live in a(n) _______________ country cottage - it is really nice.",
+                options: ["A. sweet", "B. elegant", "C. charming", "D. pleasant"],
+                correct: 2,
+                hint: "'charming' (duyên dáng, quyến rũ, đẹp xinh xắn)."
+            },
+            {
+                q: "16. The flowers at the _______________ flower show were a beautiful sight.",
+                options: ["A. annual", "B. occurring", "C. lasting", "D. continual"],
+                correct: 0,
+                hint: "'annual' (thường niên, tổ chức hằng năm)."
+            },
+            {
+                q: "17. This is a problem that requires _______________ attention.",
+                options: ["A. important", "B. urgent", "C. required", "D. impressive"],
+                correct: 1,
+                hint: "Cụm từ 'urgent attention' (sự quan tâm/giải quyết khẩn cấp)."
+            },
+            {
+                q: "18. Tourism _______________ substantially to the local economy.",
+                options: ["A. shares", "B. offers", "C. affords", "D. contributes"],
+                correct: 3,
+                hint: "Cấu trúc 'contribute to something': đóng góp vào cái gì."
+            },
+            {
+                q: "19. They went on an expedition to _______________ the flora and fauna of the region.",
+                options: ["A. explore", "B. hunt", "C. consider", "D. realise"],
+                correct: 0,
+                hint: "'explore' (khám phá, thám hiểm hệ động thực vật)."
+            },
+            {
+                q: "20. The island in the Caribbean Sea is really a tropical _______________.",
+                options: ["A. universe", "B. kingdom", "C. paradise", "D. heaven"],
+                correct: 2,
+                hint: "Cụm từ 'tropical paradise' (thiên đường nhiệt đới)."
+            },
+            {
+                q: "21. Ha Long Bay is a popular holiday _______________.",
+                options: ["A. decision", "B. arrival", "C. purpose", "D. destination"],
+                correct: 3,
+                hint: "'holiday destination' (điểm đến nghỉ dưỡng nổi tiếng)."
+            },
+            {
+                q: "22. The garden has been designed to harmonise with the natural _______________.",
+                options: ["A. landscape", "B. view", "C. scene", "D. sight"],
+                correct: 0,
+                hint: "'natural landscape' (cảnh quan thiên nhiên)."
+            },
+            {
+                q: "23. Marketing plays a key role in a company’s plan for _______________ development.",
+                options: ["A. supportive", "B. comfortable", "C. favourable", "D. sustainable"],
+                correct: 3,
+                hint: "'sustainable development' (sự phát triển bền vững)."
+            }
+        ];
+
+        // ==================== TRẠNG THÁI ĐIỂM SỐ & Ô ĐANG CHỌN ====================
+        const sectionScores = {
+            1: 0,
+            2: 0,
+            3: 0,
+            4: 0,
+            5: 0,
+            6: 0
+        };
+        let activeInput = null;
+        let mcqAnsweredState = new Array(mcqData.length).fill(null);
+
+        function updateTotalScore() {
+            const total = Object.values(sectionScores).reduce((sum, val) => sum + val, 0);
+            document.getElementById("total-score").textContent = `${total} / 68`;
+        }
+
+        // ==================== KHỞI TẠO CÁC BÀI ĐIỀN TỪ (PART I, II, IV, VI) ====================
+        function initFillSections() {
+            [1, 2, 4].forEach(secId => {
+                const wbContainer = document.getElementById(`wordbank-${secId}`);
+                const qContainer = document.getElementById(`questions-${secId}`);
+                const data = fillSectionsData[secId];
+
+                // Render Word Bank
+                wbContainer.innerHTML = data.words.map(word => `
+                    <button type="button"
+                        data-sec="${secId}"
+                        data-word="${word}"
+                        onclick="handleWordBadgeClick(${secId}, '${word}')"
+                        class="word-badge px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-medium text-sm shadow-2xs hover:border-emerald-500 hover:text-emerald-700 cursor-pointer">
+                        ${word}
+                    </button>
+                `).join("");
+
+                // Render Questions
+                qContainer.innerHTML = data.items.map((item, idx) => `
+                    <div class="p-3 rounded-xl bg-slate-50/70 border border-slate-100 flex flex-wrap items-center gap-y-2">
+                        <span>${item.before}</span>
+                        <span class="inline-flex items-center mx-1.5">
+                            <input type="text"
+                                id="input-${secId}-${idx}"
+                                data-sec="${secId}"
+                                data-idx="${idx}"
+                                autocomplete="off"
+                                spellcheck="false"
+                                placeholder="..........."
+                                onfocus="setActiveInput(this)"
+                                oninput="syncWordBankState(${secId})"
+                                class="blank-input w-36 sm:w-44 px-3 py-1 text-center font-semibold text-blue-700 bg-white border-b-2 border-slate-400 rounded-lg text-sm sm:text-base" />
+                            <span id="ans-hint-${secId}-${idx}" class="hidden ml-2 text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"></span>
+                        </span>
+                        <span>${item.after}</span>
+                    </div>
+                `).join("");
+            });
+
+            // Khởi tạo riêng Part VI (Đoạn văn)
+            const wb6 = document.getElementById("wordbank-6");
+            wb6.innerHTML = fillSectionsData[6].words.map(word => `
+                <button type="button"
+                    data-sec="6"
+                    data-word="${word}"
+                    onclick="handleWordBadgeClick(6, '${word}')"
+                    class="word-badge px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 font-medium text-sm shadow-2xs hover:border-teal-500 hover:text-teal-700 cursor-pointer">
+                    ${word}
+                </button>
+            `).join("");
+
+            const createBlank6 = (idx, num) => `
+                <span class="inline-flex items-center mx-1 align-middle">
+                    <span class="text-xs font-bold text-teal-700 mr-1">(${num})</span>
+                    <input type="text"
+                        id="input-6-${idx}"
+                        data-sec="6"
+                        data-idx="${idx}"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="..........."
+                        onfocus="setActiveInput(this)"
+                        oninput="syncWordBankState(6)"
+                        class="blank-input w-32 sm:w-36 px-2.5 py-0.5 text-center font-semibold text-teal-800 bg-white border-b-2 border-teal-500 rounded-lg text-sm sm:text-base" />
+                    <span id="ans-hint-6-${idx}" class="hidden ml-1.5 text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"></span>
+                </span>
+            `;
+
+            document.getElementById("passage-6").innerHTML = `
+                <p class="mb-4">
+                    Grand Canyon National Park is one of the most well-known natural ${createBlank6(0, 16)} of the world. Carved over millions of years by the Colorado River, the Grand Canyon, ${createBlank6(1, 17)} in Arizona, is a breathtaking sight. At more than a mile deep and 277 miles long, the Grand Canyon is neither the steepest nor the longest canyon in the world. But the Grand Canyon in America was chosen as a natural wonder for its overall size and beautifully coloured landscape.
+                </p>
+                <p>
+                    Visitors can hike, or take a helicopter ${createBlank6(2, 18)} to explore the park’s landscape, which includes red rock formations, towering cliffs, and winding canyons. The Grand Canyon is also home to a ${createBlank6(3, 19)} range of plant and animal life, with over 70 species of mammals, 250 species of birds, and numerous reptiles and amphibians. The park is a must-visit ${createBlank6(4, 20)} for any nature lover. It is visited by nearly 6 million people every year.
+                </p>
+            `;
+        }
+
+        function setActiveInput(el) {
+            activeInput = el;
+        }
+
+        function handleWordBadgeClick(secId, word) {
+            const itemsCount = fillSectionsData[secId].items.length;
+            let target = activeInput;
+
+            // Nếu chưa chọn ô nào hoặc ô đang chọn không thuộc phần này -> tìm ô trống đầu tiên của phần này
+            if (!target || Number(target.dataset.sec) !== secId || target.disabled) {
+                target = null;
+                for (let i = 0; i < itemsCount; i++) {
+                    const inp = document.getElementById(`input-${secId}-${i}`);
+                    if (!inp.disabled && inp.value.trim() === "") {
+                        target = inp;
+                        break;
+                    }
+                }
+            }
+
+            if (target && !target.disabled) {
+                target.value = word;
+                syncWordBankState(secId);
+
+                // Tự động nhảy sang ô trống kế tiếp
+                const currentIdx = Number(target.dataset.idx);
+                for (let i = currentIdx + 1; i < itemsCount; i++) {
+                    const nextInp = document.getElementById(`input-${secId}-${i}`);
+                    if (!nextInp.disabled && nextInp.value.trim() === "") {
+                        nextInp.focus();
+                        return;
+                    }
+                }
+            }
+        }
+
+        function syncWordBankState(secId) {
+            const itemsCount = fillSectionsData[secId].items.length;
+            const enteredWords = [];
+            for (let i = 0; i < itemsCount; i++) {
+                const val = document.getElementById(`input-${secId}-${i}`).value.trim().toLowerCase();
+                if (val) enteredWords.push(val);
+            }
+
+            const badges = document.querySelectorAll(`#wordbank-${secId} .word-badge`);
+            badges.forEach(badge => {
+                const w = badge.dataset.word.toLowerCase();
+                if (enteredWords.includes(w)) {
+                    badge.classList.add("used");
+                } else {
+                    badge.classList.remove("used");
+                }
+            });
+        }
+
+        function checkFillSection(secId) {
+            const items = fillSectionsData[secId].items;
+            let correctCount = 0;
+
+            items.forEach((item, idx) => {
+                const input = document.getElementById(`input-${secId}-${idx}`);
+                const hint = document.getElementById(`ans-hint-${secId}-${idx}`);
+                const userVal = input.value.trim().toLowerCase();
+                const correctVal = item.answer.toLowerCase();
+
+                input.disabled = true;
+                input.classList.remove("border-slate-400", "border-teal-500", "text-blue-700", "text-teal-800");
+
+                if (userVal === correctVal) {
+                    correctCount++;
+                    input.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-800");
+                    hint.classList.add("hidden");
+                } else {
+                    input.classList.add("bg-rose-50", "border-rose-500", "text-rose-700", "line-through");
+                    hint.textContent = `✓ ${item.answer}`;
+                    hint.classList.remove("hidden");
+                }
+            });
+
+            sectionScores[secId] = correctCount;
+            updateTotalScore();
+
+            const scoreBadge = document.getElementById(`score-part-${secId}`);
+            scoreBadge.textContent = `Điểm: ${correctCount} / ${items.length}`;
+            scoreBadge.className = correctCount === items.length
+                ? "text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800"
+                : "text-sm font-bold px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800";
+
+            const fb = document.getElementById(`feedback-part-${secId}`);
+            if (correctCount === items.length) {
+                fb.innerHTML = `<span class="text-emerald-700">🎉 Xuất sắc! Bạn đã trả lời đúng tất cả ${items.length}/${items.length} câu.</span>`;
+            } else {
+                fb.innerHTML = `<span class="text-slate-700">Bạn đạt <strong class="text-emerald-700">${correctCount}/${items.length}</strong> câu đúng. Các đáp án đúng đã được hiển thị màu xanh bên cạnh ô sai.</span>`;
+            }
+        }
+
+        function resetFillSection(secId) {
+            const items = fillSectionsData[secId].items;
+            items.forEach((_, idx) => {
+                const input = document.getElementById(`input-${secId}-${idx}`);
+                const hint = document.getElementById(`ans-hint-${secId}-${idx}`);
+                input.value = "";
+                input.disabled = false;
+                input.className = secId === 6
+                    ? "blank-input w-32 sm:w-36 px-2.5 py-0.5 text-center font-semibold text-teal-800 bg-white border-b-2 border-teal-500 rounded-lg text-sm sm:text-base"
+                    : "blank-input w-36 sm:w-44 px-3 py-1 text-center font-semibold text-blue-700 bg-white border-b-2 border-slate-400 rounded-lg text-sm sm:text-base";
+                hint.classList.add("hidden");
+            });
+
+            syncWordBankState(secId);
+            sectionScores[secId] = 0;
+            updateTotalScore();
+
+            const scoreBadge = document.getElementById(`score-part-${secId}`);
+            scoreBadge.textContent = `Điểm: -- / ${items.length}`;
+            scoreBadge.className = "text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600";
+            document.getElementById(`feedback-part-${secId}`).innerHTML = "";
+        }
+
+        // ==================== KHỞI TẠO PART III (MATCHING) ====================
+        function initMatchingSection() {
+            const wordsContainer = document.getElementById("matching-words");
+            const defsContainer = document.getElementById("matching-definitions");
+
+            const optionsHtml = `<option value="">-- Chọn --</option>` +
+                matchingData.definitions.map(d => `<option value="${d.key}">${d.key}</option>`).join("");
+
+            wordsContainer.innerHTML = matchingData.words.map((item, idx) => `
+                <div id="match-row-${idx}" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 transition">
+                    <div class="font-semibold text-slate-800">
+                        <span class="text-indigo-600 mr-1.5">${item.id}.</span>${item.word}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="match-select-${idx}" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-indigo-700 text-sm focus:outline-none focus:border-indigo-500">
+                            ${optionsHtml}
+                        </select>
+                        <span id="match-hint-${idx}" class="hidden text-xs font-bold px-2 py-1 rounded bg-emerald-100 text-emerald-800"></span>
+                    </div>
+                </div>
+            `).join("");
+
+            defsContainer.innerHTML = matchingData.definitions.map(d => `
+                <div class="flex items-start gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-indigo-100 text-indigo-800 font-bold text-xs shrink-0 mt-0.5">${d.key}</span>
+                    <span>${d.text}</span>
+                </div>
+            `).join("");
+        }
+
+        function checkMatchingSection() {
+            let correctCount = 0;
+            matchingData.words.forEach((item, idx) => {
+                const select = document.getElementById(`match-select-${idx}`);
+                const row = document.getElementById(`match-row-${idx}`);
+                const hint = document.getElementById(`match-hint-${idx}`);
+                const userVal = select.value;
+
+                select.disabled = true;
+                row.classList.remove("bg-slate-50", "border-slate-200");
+
+                if (userVal === item.answer) {
+                    correctCount++;
+                    row.classList.add("bg-emerald-50", "border-emerald-300");
+                    select.classList.add("border-emerald-500", "text-emerald-700");
+                } else {
+                    row.classList.add("bg-rose-50", "border-rose-300");
+                    select.classList.add("border-rose-500", "text-rose-700");
+                    hint.textContent = `✓ ${item.answer}`;
+                    hint.classList.remove("hidden");
+                }
+            });
+
+            sectionScores[3] = correctCount;
+            updateTotalScore();
+
+            const scoreBadge = document.getElementById("score-part-3");
+            scoreBadge.textContent = `Điểm: ${correctCount} / 10`;
+            scoreBadge.className = correctCount === 10
+                ? "text-sm font-bold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800"
+                : "text-sm font-bold px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800";
+
+            const fb = document.getElementById("feedback-part-3");
+            fb.innerHTML = correctCount === 10
+                ? `<span class="text-emerald-700">🎉 Tuyệt vời! Bạn nối chính xác 10/10 từ vựng.</span>`
+                : `<span class="text-slate-700">Bạn nối đúng <strong class="text-indigo-700">${correctCount}/10</strong> câu. Đáp án đúng được đánh dấu màu xanh bên cạnh.</span>`;
+        }
+
+        function resetMatchingSection() {
+            matchingData.words.forEach((_, idx) => {
+                const select = document.getElementById(`match-select-${idx}`);
+                const row = document.getElementById(`match-row-${idx}`);
+                const hint = document.getElementById(`match-hint-${idx}`);
+
+                select.value = "";
+                select.disabled = false;
+                select.className = "px-3 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-indigo-700 text-sm focus:outline-none focus:border-indigo-500";
+                row.className = "flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 transition";
+                hint.classList.add("hidden");
+            });
+
+            sectionScores[3] = 0;
+            updateTotalScore();
+
+            const scoreBadge = document.getElementById("score-part-3");
+            scoreBadge.textContent = "Điểm: -- / 10";
+            scoreBadge.className = "text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600";
+            document.getElementById("feedback-part-3").innerHTML = "";
+        }
+
+        // ==================== KHỞI TẠO PART V (TRẮC NGHIỆM CHẤM NGAY TỪNG CÂU) ====================
+        function initMCQSection() {
+            const container = document.getElementById("mcq-container");
+            container.innerHTML = mcqData.map((item, qIdx) => `
+                <div id="mcq-card-${qIdx}" class="p-4 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200 transition">
+                    <p class="font-semibold text-slate-800 mb-3.5 text-base">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${item.options.map((opt, optIdx) => `
+                            <button type="button"
+                                id="mcq-opt-${qIdx}-${optIdx}"
+                                onclick="handleMCQSelect(${qIdx}, ${optIdx})"
+                                class="mcq-option w-full text-left px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-medium text-sm flex items-center justify-between gap-2 cursor-pointer">
+                                <span>${opt}</span>
+                                <span id="mcq-icon-${qIdx}-${optIdx}" class="font-bold text-base"></span>
+                            </button>
+                        `).join("")}
+                    </div>
+                    <!-- Giải thích tức thì sau khi chọn -->
+                    <div id="mcq-feedback-${qIdx}" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
+                </div>
+            `).join("");
+        }
+
+        function handleMCQSelect(qIdx, selectedIdx) {
+            // Nếu câu này đã trả lời rồi thì bỏ qua
+            if (mcqAnsweredState[qIdx] !== null) return;
+
+            const item = mcqData[qIdx];
+            const isCorrect = selectedIdx === item.correct;
+            mcqAnsweredState[qIdx] = isCorrect;
+
+            // Khóa cả 4 nút của câu hỏi này
+            item.options.forEach((_, idx) => {
+                const btn = document.getElementById(`mcq-opt-${qIdx}-${idx}`);
+                const icon = document.getElementById(`mcq-icon-${qIdx}-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove("cursor-pointer", "bg-white", "border-slate-300", "text-slate-700");
+
+                if (idx === item.correct) {
+                    // Đáp án đúng luôn tô xanh
+                    btn.classList.add("bg-emerald-50", "border-emerald-500", "text-emerald-900", "font-semibold");
+                    icon.innerHTML = "✓";
+                    icon.classList.add("text-emerald-600");
+                } else if (idx === selectedIdx && !isCorrect) {
+                    // Đáp án người dùng chọn sai tô đỏ
+                    btn.classList.add("bg-rose-50", "border-rose-500", "text-rose-900");
+                    icon.innerHTML = "✕";
+                    icon.classList.add("text-rose-600");
+                } else {
+                    btn.classList.add("bg-slate-100/70", "border-slate-200", "text-slate-400");
+                }
+            });
+
+            // Hiển thị nhận xét ngay bên dưới câu hỏi
+            const fbBox = document.getElementById(`mcq-feedback-${qIdx}`);
+            fbBox.classList.remove("hidden");
+            if (isCorrect) {
+                fbBox.className = "mt-3 p-3 rounded-xl text-sm bg-emerald-100/80 text-emerald-900 border border-emerald-200";
+                fbBox.innerHTML = `<strong>Chính xác!</strong> ${item.hint}`;
+            } else {
+                fbBox.className = "mt-3 p-3 rounded-xl text-sm bg-rose-100/80 text-rose-900 border border-rose-200";
+                fbBox.innerHTML = `<strong>Chưa chính xác!</strong> Đáp án đúng là <strong>${item.options[item.correct]}</strong>. <br><span class="text-slate-700">${item.hint}</span>`;
+            }
+
+            // Cập nhật điểm Part V và tổng điểm
+            const currentMCQScore = mcqAnsweredState.filter(val => val === true).length;
+            sectionScores[5] = currentMCQScore;
+            document.getElementById("score-part-5").textContent = `Đúng: ${currentMCQScore} / ${mcqData.length}`;
+            updateTotalScore();
+        }
+
+        function resetMCQSection() {
+            mcqAnsweredState = new Array(mcqData.length).fill(null);
+            sectionScores[5] = 0;
+            document.getElementById("score-part-5").textContent = `Đúng: 0 / ${mcqData.length}`;
+            updateTotalScore();
+            initMCQSection();
+        }
+
+        // Khởi chạy toàn bộ giao diện khi tải trang
+        window.addEventListener("DOMContentLoaded", () => {
+            initFillSections();
+            initMatchingSection();
+            initMCQSection();
+        });
+    </script>
+</body>
+</html>
